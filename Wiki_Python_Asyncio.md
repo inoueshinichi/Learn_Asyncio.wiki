@@ -116,7 +116,7 @@ loop.call_soon_threadsafe(functools.partial(print, "Hello", flush=True))
 + タスクファクトリを返す.
 + デフォルトタスクファクトリの場合, Noneを返す.
 
-## 5. ネットワーク接続の確立
+## 5. ネットワーク接続の確立(クライアント)
 
 ### loop.create_connection
 + TCP/IPによるソケットを作成
@@ -186,5 +186,28 @@ coroutine loop.create_unix_connection(
     server_hostname=None,
     ssl_handshake_timeout=None,
     ssl_shutdown_timeout=None,
+)
+```
+
+## 6. ネットワークサーバの生成
+### loop.create_server
++ 
++ 
+```
+coroutine loop.create_server(
+    protocol_factory,
+    host=None,
+    port=None,
+    *,
+    family=socket.AF_UNSPEC,
+    flags=socket.AI_PASSIVE,
+    sock=None,
+    backlog=100,
+    ssl=None,
+    reuse_address=None,
+    reuse_port=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
+    start_servering=True,
 )
 ```
