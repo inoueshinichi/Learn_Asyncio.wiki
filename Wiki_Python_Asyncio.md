@@ -37,3 +37,19 @@
 16. デバッグモードの有効化
 17. サブプロセスの有効化
 
+## 1. ループの開始と停止
++ loop.run_until_complete(future)
++ loop.run_forever()
++ loop.stop() ※ 現在処理されている全てのコールバックを処理して終了する
++ loop.is_running()
++ loop.is_stop()
++ loop.close() ※ この時イベントループが実行中であってはいけない. 保留中のすべてのコールバックを破棄する. 
+
+### coroutine loop.shutdown_asyncgens() 
+```
+現在オープンになっている全てのasynchronous generator(非同期ジェネレータ=stream)オブジェクトを
+スケジュールして, loop.close()メソッドを呼び出して, 全てクローズする.
+※ スケジュールされた全ての非同期ジェネレータ(stream)の終了のために使用する.
+```
+
+
