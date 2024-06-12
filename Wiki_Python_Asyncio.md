@@ -117,8 +117,14 @@ loop.call_soon_threadsafe(functools.partial(print, "Hello", flush=True))
 + デフォルトタスクファクトリの場合, Noneを返す.
 
 ## 5. ネットワーク接続の確立
+
+### loop.create_connection
 + TCP/IPによるソケットを作成
-+ family=AF_INET, AF_INET6, sock=SOCK_STREAM
++ family=AF_INET, AF_INET6, 
++ sock=SOCK_STREAM
++ このネットワーク接続は, バックグラウンドで接続の確立を試みる.
++ 成功した場合, (transport, protocol)のペアを返す.
++ 作成されたトランスポートは, 実装依存の双方向ストリーム
 ```
 coroutine loop.create_connection(
     protocol_factory,
@@ -137,5 +143,48 @@ coroutine loop.create_connection(
     happy_eyeballs_delay=None,
     iterleave=None,
     all_errors=False,
+)
+```
+
+#### 時系列での下層処理の概要は, 以下の通り
+1. 接続を確立し, その接続に対するトランスポートが生成される
+2. protocol_factoryが引数なしで呼び出され, ファクトリがプロトコルインスタンスを返すように要求
+3. プロトコルインスタンスがconnection_mode()メソッドを呼び出すことにより, トランスポートと紐づけれられる.
+4. 成功すると(transport, protocol)のペアが返る.
+
+### loop.create_datagram_endpoint
++ データグラム接続(UDP)を生成する
++ family=AF_INET, AF_INET6, AF_UNIX,
++ socket=SOCKET_DGRAM
+```
+coroutine loop.create_datagram_endpoint(
+    protocol_factory,
+    local_addr=None,
+    remote_addr=None,
+    *,
+    family=0,
+    proto=0,
+    flags=0,
+    reuse_port=None,
+    allow_broadcast=None,
+    sock=None,
+)
+```
+
+### loop.create_unix_connection
++ Unix接続を生成する
++ family=AF_UNIX
++ socket=SOCK_STREAM
++ Unixのみ使用可能
+```
+coroutine loop.create_unix_connection(
+    protocol_family,
+    path=None,
+    *,
+    ssl=None,
+    sock=None,
+    server_hostname=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
 )
 ```
