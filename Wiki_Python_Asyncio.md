@@ -52,5 +52,20 @@
 ※ スケジュールされた全ての非同期ジェネレータ(stream)の終了のために使用する.
 ※ asyncio.run()メソッドを用いた場合, この関数を呼び出す必要はない.
 ```
++ loop.shutdown_asyncgens()の利用シーン
+```
+e.g.
 
+try:
+    loop.run_forever()
+finally:
+    loop.run_until_complete(loop.shutdown.asyncgens())
+    loop.close()
+```
+
+### coroutine loop.shutdown_default_executor(timeout=None)
++ デフォルトエクセキューターのクロージャをスケジュールして, ThreadPoolExecutor上の全てのスレッドの終了を待機する.
++ 一度このメソッドを用いると, loop.run_in_executor()メソットを実行した場合, RuntimeErrorを吐く.
++ タイムアウトするとRuntimeWarningが発行され, デフォルトエクセキュータは, スレッドの待機終了を待たずに終了する.
++ asyncio.run()メソッドを使った場合, この関数を使う必要はない.
 
