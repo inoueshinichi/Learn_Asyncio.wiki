@@ -86,5 +86,56 @@ loop.call_soon_threadsafe(functools.partial(print, "Hello", flush=True))
 ```
 
 ## 3. 遅延コールバックのスケジューリング
-+ 
++ イベントループは, コールバック関数を未来のあるときに呼び出すようにスケジューリングする仕組み.
 
+### asyncio.TimerHandle loop.call_later(delay, callback, *args, context=None)
++ asyncio.TimerHandleインスタンスでスケジュールしたコールバックをキャンセルできる.
+
+### asyncio.TimerHandler loop.call_at(when, callback, *args, context=None)
++ 絶対時刻(loop.time()と同じ参照時刻)をwhenに設定する
++ TimerHandleインスタンスでコールバックをキャンセルできる
+
+### float loop.time()
++ 現在時刻をfloatで返す.
++ イベントループ内の単調増加時刻.
+
+## 4. FutureとTaskの生成
+### asyncio.Future loop.create_future()
++ イベントループに接続したasyncio.Futureオブジェクトを生成する.
++ asyncioでFutureオブジェクトを生成するために推奨される方法.
++ そもそも, Futureを返すメソッドは使うべきでない. 
++ Futureオブジェクトは, asyncioモジュール内に閉じ込めておくべき.
+
+### asyncio.Task loop.create_task(coro, * , name=None, context=None)
++ コルーチンをスケジューリングしてTaskを返す.(Taskとしてコルーチンがスケジュールされるのでは???)
+
+### asyncio.Task loop.set_task_factory(factory: Callable[[loop, coro, context=None], asyncio.Future])
++ loop.create_task()メソッドでTaskインスタンスを生成するときのFactory関数を設定するバージョン
+
+### ??? loop.get_task_factory()
++ タスクファクトリを返す.
++ デフォルトタスクファクトリの場合, Noneを返す.
+
+## 5. ネットワーク接続の確立
++ TCP/IPによるソケットを作成
++ family=AF_INET, AF_INET6, sock=SOCK_STREAM
+```
+coroutine loop.create_connection(
+    protocol_factory,
+    host=None,
+    port=None,
+    *,
+    ssl=None,
+    family=0,
+    proto=0,
+    flags=0,
+    sock=None,
+    local_addr=None,
+    server_hostname=None,
+    ssl_handshake_timeout=None,
+    ssl_shutdown_timeout=None,
+    happy_eyeballs_delay=None,
+    iterleave=None,
+    all_errors=False,
+)
+```
