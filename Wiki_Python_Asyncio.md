@@ -75,7 +75,7 @@ finally:
 + コールバックは登録順に1回だけ呼ばれる(スレッドセーフではない)
 + asyncio.Handleは, コールバックをキャンセルするために使用する.
 
-### loop.call_soon_threadsafe(callback, *args, context=None)
+### asyncio.Handle loop.call_soon_threadsafe(callback, *args, context=None)
 + スレッドセーフ版.
 + 他のスレッド上からコールバックをスケジューリングするときに使用する.
 
@@ -85,4 +85,6 @@ loop.call_soon(functools.partial(print, "Hello", flush=True))
 loop.call_soon_threadsafe(functools.partial(print, "Hello", flush=True))
 ```
 
+## 3. 遅延コールバックのスケジューリング
++ 
 
