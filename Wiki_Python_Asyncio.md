@@ -69,3 +69,20 @@ finally:
 + タイムアウトするとRuntimeWarningが発行され, デフォルトエクセキュータは, スレッドの待機終了を待たずに終了する.
 + asyncio.run()メソッドを使った場合, この関数を使う必要はない.
 
+## コールバックのスケジューリング
+
+### asyncio.Handle loop.call_soon(callback, *args, context=None)
++ コールバックは登録順に1回だけ呼ばれる(スレッドセーフではない)
++ asyncio.Handleは, コールバックをキャンセルするために使用する.
+
+### loop.call_soon_threadsafe(callback, *args, context=None)
++ スレッドセーフ版.
++ 他のスレッド上からコールバックをスケジューリングするときに使用する.
+
+```
+e.g.
+loop.call_soon(functools.partial(print, "Hello", flush=True))
+loop.call_soon_threadsafe(functools.partial(print, "Hello", flush=True))
+```
+
+
